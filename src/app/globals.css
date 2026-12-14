@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-neon-cyan: #22e4ff;
+  --color-neon-violet: #b14dff;
+  --color-neon-pink: #ff2e88;
+  --font-sans: system-ui, -apple-system, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #030409;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: #f5f5f7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: rgba(34, 228, 255, 0.35);
+}
+
+/* ---------- Fundo animado ---------- */
+@keyframes float-a {
+  0%, 100% { transform: translate3d(-10%, -5%, 0) scale(1); }
+  50% { transform: translate3d(15%, 10%, 0) scale(1.15); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translate3d(10%, 5%, 0) scale(1.1); }
+  50% { transform: translate3d(-15%, -10%, 0) scale(0.95); }
+}
+@keyframes float-c {
+  0%, 100% { transform: translate3d(0, 10%, 0) scale(0.9); }
+  50% { transform: translate3d(-5%, -15%, 0) scale(1.1); }
+}
+.orb { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .55; will-change: transform; }
+.orb-a { animation: float-a 18s ease-in-out infinite; }
+.orb-b { animation: float-b 22s ease-in-out infinite; }
+.orb-c { animation: float-c 26s ease-in-out infinite; }
+
+/* feixes de luz que atravessam a tela */
+@keyframes streak {
+  0% { transform: translateX(-30vw) rotate(-25deg); opacity: 0; }
+  10% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translateX(130vw) rotate(-25deg); opacity: 0; }
+}
+.streak {
+  position: absolute;
+  height: 1px;
+  width: 38vw;
+  background: linear-gradient(90deg, transparent, var(--c, #22e4ff), transparent);
+  box-shadow: 0 0 12px var(--c, #22e4ff);
+  animation: streak var(--d, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* grade sutil */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
+}
+
+/* ---------- Vidro estilo Apple ---------- */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+  border: 1px solid rgba(255,255,255,.09);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 20px 60px -20px rgba(0,0,0,.6);
+}
+
+/* borda com luz girando */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin-angle { to { --angle: 360deg; } }
+.beam {
+  position: relative;
+  isolation: isolate;
+}
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 0deg, #22e4ff 60deg, #b14dff 120deg, transparent 180deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 5s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #22e4ff, #8f7bff 45%, #ff5fd2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmer { to { background-position: 200% center; } }
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,.55) 0%, #fff 20%, rgba(255,255,255,.55) 40%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.4s linear infinite;
+}
+
+.btn-neon {
+  background: linear-gradient(135deg, #22e4ff, #8f7bff 55%, #d14dff);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15) inset, 0 10px 40px -10px rgba(34,228,255,.7), 0 10px 40px -12px rgba(177,77,255,.7);
+}
+
+input, textarea, select { font-size: 16px; } /* evita zoom no iPhone */
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .streak, .beam::before, .shimmer { animation: none !important; }
+}
